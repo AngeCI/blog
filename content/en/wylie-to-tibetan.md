@@ -156,6 +156,9 @@ let wylieToTibetan = function (wylie) {
       };
     };
 
+    // Process w’s
+    syl.replaceAll(/(?<!\b|\.)w/g, "ྭ");
+
     for (let match of (prefix.match(/[rls]\w[wyrl]/g) || [])) {
       syl = syl.replace(match, String.fromCharCode(consonantTable[match[0]], consonantTable[match[1]] + 0x50, consonantTable[match[2]] + 0x50));
     };
@@ -188,6 +191,8 @@ let wylieToTibetan = function (wylie) {
     };
     */
     syl = syl.batchReplace(vowelTable);
+
+    syl = syl.replaceAll("ྰ", "ཱ");
 
     // Remove force non-stacking flags
     syl = syl.replaceAll(/[a\.]/g, "");
